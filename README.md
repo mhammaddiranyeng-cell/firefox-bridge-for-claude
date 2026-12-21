@@ -17,7 +17,7 @@ Claude Code ⇄ (MCP over stdio) ⇄ bridge server ⇄ (127.0.0.1 only, token-pr
    ```
    Or clone the repo and run `claude mcp add firefox -- node /path/to/mcp-server/server.js`.
 2. Start Claude Code once. It creates a token in `~/.claude-firefox-token`.
-3. **Add-on:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick `firefox-extension/manifest.json`. (An addons.mozilla.org listing is coming.)
+3. **Add-on:** install **Fox Bridge for Claude** from addons.mozilla.org: https://addons.mozilla.org/firefox/addon/fox-bridge-for-claude/ (in review, live soon). Until then, open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick `firefox-extension/manifest.json`.
 4. Click the toolbar icon, paste the token (`cat ~/.claude-firefox-token`), and click **Save**. It should show "Connected ✓".
 
 Then ask Claude things like *"open Firefox and find the cheapest flight on …"*.
