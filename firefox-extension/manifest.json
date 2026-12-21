@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "Firefox Bridge for Claude (Unofficial)",
+  "name": "Fox Bridge for Claude (Unofficial)",
   "version": "0.2.0",
   "description": "Unofficial community add-on: lets Claude Code control Firefox through a local MCP bridge. Not affiliated with or endorsed by Anthropic.",
   "homepage_url": "https://github.com/mhammaddiranyeng-cell/firefox-bridge-for-claude",
@@ -35,7 +35,7 @@
     "page": "options.html"
   },
   "browser_action": {
-    "default_title": "Firefox Bridge for Claude",
+    "default_title": "Fox Bridge for Claude",
     "default_popup": "options.html",
     "default_icon": "icon.svg"
   },

@@ -1,7 +1,7 @@
 # addons.mozilla.org submission – copy & paste
 
-**Name:** Firefox Bridge for Claude (Unofficial)
-**Slug:** firefox-bridge-for-claude
+**Name:** Fox Bridge for Claude (Unofficial)
+**Slug:** fox-bridge-for-claude
 **Categories:** Other · Web Development
 **License:** MIT
 **Homepage / support site:** https://github.com/mhammaddiranyeng-cell/firefox-bridge-for-claude
@@ -12,7 +12,7 @@
 Unofficial community add-on that lets Claude Code control Firefox: open tabs, read pages, click, type and take screenshots, through a local bridge on your computer. Not affiliated with Anthropic.
 
 ## Description
-Firefox Bridge for Claude connects Firefox to Claude Code (Anthropic's command-line coding agent) through the Model Context Protocol (MCP), so Claude can browse for you in Firefox, much like the official Chrome extension does in Chrome.
+Fox Bridge for Claude connects Firefox to Claude Code (Anthropic's command-line coding agent) through the Model Context Protocol (MCP), so Claude can browse for you in Firefox, much like the official Chrome extension does in Chrome.
 
 What Claude can do:
 • List, open, close and switch tabs
