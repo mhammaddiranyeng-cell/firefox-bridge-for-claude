@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Firefox Bridge for Claude (Unofficial)",
+  "version": "0.2.0",
+  "description": "Unofficial community add-on: lets Claude Code control Firefox through a local MCP bridge. Not affiliated with or endorsed by Anthropic.",
+  "homepage_url": "https://github.com/mhammaddiranyeng-cell/firefox-bridge-for-claude",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "permissions": ["tabs", "<all_urls>", "storage"],
+  "background": { "scripts": ["background.js"], "persistent": true },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }],
+  "options_ui": { "page": "options.html" },
+  "browser_action": { "default_title": "Firefox Bridge for Claude", "default_popup": "options.html", "default_icon": "icon.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "firefox-bridge-for-claude@mhammaddirany",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

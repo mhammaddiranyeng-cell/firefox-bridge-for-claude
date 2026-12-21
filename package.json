@@ -1,0 +1,8 @@
+{
+  "name": "firefox-bridge-for-claude",
+  "version": "0.2.0",
+  "description": "Unofficial: lets Claude Code control Firefox. Not affiliated with Anthropic.",
+  "bin": { "firefox-bridge-for-claude": "mcp-server/server.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
