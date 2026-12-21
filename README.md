@@ -1,5 +1,7 @@
 # Firefox Bridge for Claude (Unofficial)
 
+<p align="center"><img src="assets/logo.png" width="220" alt="Firefox Bridge logo"></p>
+
 > **Unofficial community project.** Not affiliated with, endorsed by, or supported by Anthropic. "Claude" is a trademark of Anthropic, PBC, and is used here only to describe what this tool works with.
 
 Lets [Claude Code](https://claude.com/claude-code) control Firefox, similar to the official Claude Chrome extension.
