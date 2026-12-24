@@ -5,6 +5,6 @@
 <circle cx="470" cy="540" r="210" fill="none" stroke="url(#fx)" stroke-width="80"/>
 <circle cx="730" cy="540" r="210" fill="none" stroke="#d97757" stroke-width="80"/>
 <path d="M600 372 A210 210 0 0 1 600 708" fill="none" stroke="url(#fx)" stroke-width="80"/>
-<text x="600" y="955" text-anchor="middle" font-family="Helvetica Neue, Arial" font-weight="700" font-size="92" fill="#f4efe9">Firefox Bridge</text>
+<text x="600" y="955" text-anchor="middle" font-family="Helvetica Neue, Arial" font-weight="700" font-size="92" fill="#f4efe9">Fox Bridge</text>
 <text x="600" y="1045" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="52" fill="#a8a29c">for Claude · unofficial</text>
 </svg>

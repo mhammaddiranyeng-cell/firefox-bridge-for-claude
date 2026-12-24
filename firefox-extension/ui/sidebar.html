@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fox Bridge for Claude</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="sidebar.css">
+<header id="top"></header>
+<nav id="chats" aria-label="Chats" hidden></nav>
+<div id="notices"></div>
+<main id="log" role="log"></main>
+<div id="questions"></div>
+<form id="composer">
+  <div id="menu" role="listbox" aria-label="Shortcuts" hidden></div>
+  <p id="problem" class="bad" role="alert" hidden></p>
+  <div id="chips"></div>
+  <textarea id="text" rows="2" aria-label="Message"></textarea>
+  <div id="tools"></div>
+  <div id="choices"></div>
+</form>
+<script type="module" src="sidebar.js"></script>
+</html>

@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Fox Bridge for Claude (Unofficial)",
-  "version": "0.2.0",
-  "description": "Unofficial community add-on: lets Claude Code control Firefox through a local MCP bridge. Not affiliated with or endorsed by Anthropic.",
+  "version": "0.3.0",
+  "description": "Unofficial community add-on: Claude reads pages, clicks, types and fills in forms in Firefox, from a sidebar or from Claude Code. Not affiliated with or endorsed by Anthropic.",
   "homepage_url": "https://github.com/mhammaddiranyeng-cell/firefox-bridge-for-claude",
   "icons": {
     "48": "icon.svg",
@@ -10,34 +10,26 @@
     "128": "icon-128.png"
   },
   "permissions": [
-    "tabs",
     "<all_urls>",
-    "storage"
+    "tabs",
+    "tabGroups",
+    "storage",
+    "webRequest",
+    "alarms",
+    "notifications",
+    "menus"
   ],
   "background": {
-    "scripts": [
-      "background.js"
-    ],
-    "persistent": true
+    "page": "background.html"
   },
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
-      "run_at": "document_idle"
-    }
-  ],
   "options_ui": {
-    "page": "options.html"
+    "page": "ui/settings.html",
+    "open_in_tab": true
   },
   "browser_action": {
     "default_title": "Fox Bridge for Claude",
-    "default_popup": "options.html",
-    "default_icon": "icon.svg"
+    "default_icon": "icon.svg",
+    "default_area": "navbar"
   },
   "browser_specific_settings": {
     "gecko": {
@@ -45,9 +37,28 @@
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
-          "none"
+          "websiteContent",
+          "browsingActivity"
+        ],
+        "optional": [
+          "websiteActivity"
         ]
       }
     }
-  }
+  },
+  "sidebar_action": {
+    "default_title": "Fox Bridge for Claude",
+    "default_panel": "ui/sidebar.html",
+    "default_icon": "icon.svg",
+    "open_at_install": false
+  },
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Period"
+      }
+    }
+  },
+  "content_security_policy": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.anthropic.com http://127.0.0.1:*; base-uri 'none'; form-action 'none'",
+  "incognito": "not_allowed"
 }
