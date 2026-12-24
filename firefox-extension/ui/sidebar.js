@@ -111,7 +111,11 @@ function notices() {
 function questions() {
   const box = $('questions'), now = new Set(state.questions.map(q => q.id));
   for (const card of [...box.children]) if (!now.has(card.dataset.id)) card.remove();
-  for (const q of state.questions) if (![...box.children].some(c => c.dataset.id === q.id)) box.append(questionCard(q, answer => background.send('answer', { id: q.id, answer })));
+  for (const q of state.questions) {
+    if ([...box.children].some(c => c.dataset.id === q.id)) continue;
+    $('chats').hidden = true; // the list of chats would cover the question
+    box.append(questionCard(q, answer => background.send('answer', { id: q.id, answer })));
+  }
 }
 
 // Recording a shortcut. Firefox asks the user first whether this add-on may collect what they do on pages.
