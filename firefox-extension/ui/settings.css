@@ -1,0 +1,20 @@
+body { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+header { display: flex; gap: 14px; align-items: center; margin-bottom: 24px; }
+header p { margin: 0; }
+h1 { font-size: 24px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+section > h2 { font-size: 18px; margin-bottom: 6px; }
+section h3 { font-size: 14px; margin: 18px 0 6px; }
+section p { margin: 8px 0; }
+section input, section select { background: var(--bg); }
+.row { margin: 10px 0; }
+.row > input:not([type=checkbox], [type=number]) { flex: 1 1 260px; }
+label.line { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+fieldset { border: 0; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+fieldset label { display: flex; gap: 8px; align-items: baseline; }
+.list { display: grid; margin: 8px 0; border-top: 1px solid var(--line); max-height: 340px; overflow: auto; }
+.list > div { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); padding: 6px 2px; }
+.list .wide { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list .faint { display: block; }
+#welcome { border-color: var(--accent); }
+#welcome ul { padding-left: 20px; margin: 8px 0; display: grid; gap: 6px; }

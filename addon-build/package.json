@@ -1,0 +1,9 @@
+{
+  "name": "fox-bridge-addon-build",
+  "private": true,
+  "type": "module",
+  "description": "Builds firefox-extension/vendor/anthropic-sdk.js. Nothing else in this project needs building.",
+  "scripts": { "build": "node build.mjs", "check": "node build.mjs --check" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
