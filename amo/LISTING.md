@@ -55,7 +55,7 @@ From `assets/`, in this order, with these captions:
 
 1. `chat.png`: Claude reads the page and fills in the form while you watch. (An example on a made-up page.)
 2. `question.png`: It asks before it uses a site for the first time.
-3. `settings.png`: You decide which sites Claude may use, and can take it back at any time.
+3. `settings.png`: Connect Claude Code, add an Anthropic API key, or both.
 
 ## Release notes for 0.3.0
 

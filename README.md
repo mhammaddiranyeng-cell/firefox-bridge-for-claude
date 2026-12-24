@@ -6,6 +6,8 @@
 
 Fox Bridge lets Claude use Firefox for you: it reads pages, clicks, types, fills in forms and takes screenshots, in a tab group of its own, while you watch. It is meant to do for Firefox what Anthropic's Claude in Chrome extension does for Chrome.
 
+<p align="center"><img src="assets/chat.png" width="800" alt="Claude in the Firefox sidebar, next to a bakery's order form that it has filled in"><br><sub>An example on a made-up page, with example answers.</sub></p>
+
 You can use it in two ways, or both:
 
 - **With [Claude Code](https://claude.com/claude-code)**, which then has Firefox as one more tool. This uses the Claude account you have there.

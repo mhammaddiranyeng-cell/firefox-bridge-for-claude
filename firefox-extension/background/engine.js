@@ -31,13 +31,14 @@ export class Engine {
       const s = this.state(id);
       if (change.status === 'loading') s.started = Date.now();
       if (change.url !== undefined) s.committed = Date.now();
+      if (change.url !== undefined && change.status) s.replaced = Date.now(); // a new page, not only another place in the same one
       if (change.status === 'loading' || change.url !== undefined) s.marker = '';
     });
     browser.tabs.onRemoved.addListener(id => { this.tabs.delete(id); logs.forget(id); });
   }
   state(tabId) {
     let s = this.tabs.get(tabId);
-    if (!s) this.tabs.set(tabId, s = { last: 0, frames: new Map([[0, { index: 0, parent: 0 }]]), nextFrame: 1, focus: 0, view: null, started: 0, committed: 0, acted: 0, marker: '', dialogs: [] });
+    if (!s) this.tabs.set(tabId, s = { last: 0, frames: new Map([[0, { index: 0, parent: 0 }]]), nextFrame: 1, focus: 0, view: null, started: 0, committed: 0, replaced: 0, acted: 0, marker: '', dialogs: [] });
     return s;
   }
 
@@ -68,6 +69,13 @@ export class Engine {
       }
     }
   }
+  // Firefox can put a page to sleep in the middle of a step that opens another one. Its answer then never comes, and no error either.
+  async reply(tabId, message, frameId) {
+    const s = this.state(tabId), sent = Date.now();
+    let timer;
+    const asleep = new Promise((_, no) => { timer = setInterval(() => { if (s.replaced >= sent && Date.now() - s.replaced > 1000) no(new Gone('The page went away before it could answer.')); }, 200); });
+    try { return await Promise.race([browser.tabs.sendMessage(tabId, message, { frameId }), asleep]); } finally { clearInterval(timer); }
+  }
   // Run one command in one frame. Throws Gone if the page went away before it could answer.
   // host: the page must still be on this site, or it does nothing.
   async call(tabId, cmd, args = {}, { frame = 0, host, accept } = {}) {
@@ -76,8 +84,9 @@ export class Engine {
     const message = { to: 'page', cmd, args, prefix: index ? index + '_' : '', from: s.last, host, accept };
     let reply;
     for (let tries = 0; !reply; tries++) {
-      try { reply = await browser.tabs.sendMessage(tabId, message, { frameId: frame }); }
+      try { reply = await this.reply(tabId, message, frame); }
       catch (e) {
+        if (e instanceof Gone) throw e;
         if (!/Receiving end does not exist/i.test(e?.message)) throw new Gone('The page went away before it could answer.', { cause: e });
       }
       if (reply) break;
