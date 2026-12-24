@@ -186,10 +186,10 @@ export class Engine {
         if (tab.status === 'complete') {
           // Firefox reports requests a little later than changes of the tab, and some pages load without one. If add-ons
           // can't get in either, it is one of Firefox's error pages.
-          if (!recent && s.started >= t0 && /^https?:/.test(tab.url)) {
+          if (!recent && /^https?:/.test(tab.url)) {
             blank ||= Date.now();
             const inside = await this.call(tabId, 'state').catch(() => null);
-            if (Date.now() - blank < (inside ? 400 : 1000)) continue;
+            if (Date.now() - blank < (!inside ? 1000 : s.started >= t0 ? 400 : 0)) continue; // a move within the page, or an address Firefox itself blocks, starts no load
             if (!inside) return done('failed', { error: 'it shows an error page instead', wanted: tab.url });
           }
           return done('loaded');
